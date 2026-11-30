@@ -57,8 +57,13 @@ nav button{
 
 main{
     padding: 20px; 
-    max-width: 400px;
+    max-width: 1100px;
     margin: 0 auto; 
+}
+
+main > h4{
+    text-align: center;
+    margin-bottom: 20px;
 }
 
 #registerFormDiv, #loginFormDiv{
@@ -133,26 +138,19 @@ button[type="submit"]{
     transform: translateY(-5px); 
 }
 
-.pImg, .userPostImgDiv img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover; /* Prevents image stretching */
-    border-bottom: 3px solid var(--text-color);
-}
-
-.poem-card, .userPost-card h3 {
+.poem-card h3, .userPost-card h3 {
     margin: 15px 15px 5px 15px;
     font-size: 1.2rem;
     color: #222;
 }
 
-.poem-card, .userPost-card p {
+.poem-card p, .userPost-card p {
     margin: 0 15px 10px 15px;
     font-size: 0.95rem;
     color: #555;
 }
 
-.poem-card, .userPost-card p:nth-of-type(2) {
+.poem-card p:nth-of-type(2), .userPost-card p:nth-of-type(2) {
     flex-grow: 1; /* Pushes the author/date info to the bottom */
     font-style: italic;
     color: #333;
@@ -166,6 +164,56 @@ footer{
     color: #777;  
 }
 
+/* Put the nav items in one row, centred vertically */
+nav {
+    display: flex;
+    justify-content: space-between;  /* links left, greeting right */
+    align-items: center;
+}
+
+.linksDiv {
+    display: flex;
+    align-items: center;   /* this is what lines the button up with the links */
+    gap: 2rem;             /* equal space between every item */
+}
+
+/* Make the button look exactly like the links */
+.linksDiv a,
+.linksDiv button {
+    font: inherit;          /* same font as the rest of the nav */
+    font-weight: bold;
+    color: inherit;
+    text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.GreetingDiv h3 {
+    margin: 0;              /* headings have a default margin that pushes them down */
+}
+
+
+/* The box the image sits in */
+.pImg,
+.userPostImgDiv {
+    width: 100%;
+    aspect-ratio: 4 / 3;     /* every image box gets the same shape */
+    overflow: hidden;        /* cuts off anything sticking out */
+    border-bottom: 3px solid var(--text-color);
+}
+
+/* The image itself */
+.pImg img,
+.userPostImgDiv img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;       /* fills the box without stretching */
+    display: block;          /* removes the small gap under images */
+}
 
 @media (min-width: 600px) {
     nav {
