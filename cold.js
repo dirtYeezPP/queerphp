@@ -142,7 +142,7 @@ $(document).ready(function () {
 
 // 'CLICK' RELATED FUNCTIONS 
 $(document).ready(function () {
-    $('#authVisibility').on('click', function (e) {
+    $('#toggleAuthVisibility').on('click', function (e) {
         e.preventDefault(); // Prevents the page from jumping if it's an <a> link or submitting if it's a button
 
         // flip invisiviliy 
