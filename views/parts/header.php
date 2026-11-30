@@ -32,7 +32,7 @@ $userId = $isLoggedIn ? $_SESSION['id'] : null;
                     <a href="/logout">LOG OUT</a>
                     <a href="/me">PROFILE</a>
                 <?php else: ?>
-                    <button id="authVisibility">AUTHBTN</button>
+                    <button id="toggleAuthVisibility">AUTHBTN</button>
                 <?php endif; ?>
             </div>
 
