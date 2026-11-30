@@ -35,7 +35,7 @@ class PoemRepository {
 
         $set = implode(', ', array_map(fn($f)=>"$f = :$f", array_keys($fields))); 
         $sql = "UPDATE poems SET $set WHERE id = :id AND createdById = :createdById"; 
-        $this->pdo->prepare($sql)->execute($fields + ['id'=>$id,, 'createdById'=>$userId]); 
+        $this->pdo->prepare($sql)->execute($fields + ['id'=>$id, 'createdById'=>$userId]); 
     }
 
     public function delete(int $id, int $userId): void {
