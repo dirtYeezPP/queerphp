@@ -1,7 +1,8 @@
 <?php include('parts/header.php'); ?>
+<main>
 
     <h4>POST A POEM, PLING-EM ALL!</h4>
-    <?php if(isset($userId)): ?>
+    <?php if (isset($userId)): ?>
         <div class="createFormDiv" id="createFormDiv">
             <form action="" id="createForm">
                 <input type="text" id="title" name="title" placeholder="Title" required>
@@ -19,7 +20,7 @@
             <?php foreach ($poems as $poem): ?>
                 <div class="poem-card">
                     <div class="pImg">
-                        <img src="/<?= htmlspecialchars($poem['pImg'], '/') ?>" alt="poem image">
+                        <img src="/<?= htmlspecialchars(ltrim($poem['pImg'], '/')) ?>" alt="poem image">
                     </div>
                     <h3><?= htmlspecialchars($poem['title']) ?></h3>
                     <p>Genre:<?= htmlspecialchars($poem['genre']) ?></p>
@@ -34,6 +35,6 @@
             <p>Post a poem of yours!</p>
         <?php endif; ?>
     </div>
-
+</main>
 
 <?php include('parts/footer.php'); ?>
