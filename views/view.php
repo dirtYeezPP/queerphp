@@ -16,7 +16,7 @@
         <nav>
             <a href="">HOME</a>
             <a href="">POEMS</a>
-            <button id="authVisibility">PROFILE</button>
+            <button id="toggleAuthVisibility">PROFILE</button>
         </nav>
     </header>
 
