@@ -60,7 +60,7 @@ App::post("/poems", function () use ($repo, $userId) {
     jsonSuccess('Poem Created! yayy'); 
 });
 
-App::delete("/poems", function () use ($pdo) {
+App::delete("/poems", function () use ($userId, $repo) {
     requireLogin($userId);
     parse_str(file_get_contents('php://input'), $data); 
     $poem = $repo->findOwned((int)($data['id'] ?? 0), $userId); 
@@ -87,7 +87,7 @@ App::post("/poems/update", function () use ($repo, $userId) {
         'title' => trim($_POST['title'] ?? ''), 
         'genre' => trim($_POST['genre'] ?? ''), 
         'poem' => trim($_POST['poem'] ?? '')
-    ], fn($value) => $value !=== '');
+    ], fn($value) => $value !== '');
 
     $hasNewImg = isset($_FILES['pImg']) && $_FILES['pImg']['error'] !== UPLOAD_ERR_NO_FILE;
     if($hasNewImg) {
@@ -106,7 +106,7 @@ App::post("/poems/update", function () use ($repo, $userId) {
     jsonSuccess('poem updated yay'); 
 });
 
-App::get('poems/edit', function() use($repo, $userId) {
+App::get('/poems/edit', function() use($repo, $userId) {
     if(!$userId) {
         Errors::showPage('ERR_LOCKED_OUT'); 
     }
@@ -116,7 +116,7 @@ App::get('poems/edit', function() use($repo, $userId) {
     }
 
     include 'views/editPoem.php'; 
-})
+});
 
 // Auth 
 
@@ -133,7 +133,7 @@ App::post("/auth/register", function () use ($users) {
     $username = trim($_POST['username'] ?? ''); 
     $pseudonym = trim($_POST['pseudonym'] ?? ''); 
     $email = trim($_POST['email'] ?? ''); 
-    $password = $_POST['passowrd'] ?? ''; 
+    $password = $_POST['password'] ?? ''; 
 
     if($username === '' || $email === '' || $password === '') {
         Errors::sendJsonFormatErr('ERR_MISSING_DATA'); 
@@ -153,7 +153,7 @@ App::post("/auth/register", function () use ($users) {
 
 App::post("/auth/login", function () use ($users) {
     $user = $users->checkLogin(trim($_POST['email'] ?? ''), $_POST['password'] ?? ''); 
-    if($user) {
+    if(!$user) {
         Errors::sendJsonFormatErr('ERR_INCORRECT_DATA'); 
         exit; 
     }
